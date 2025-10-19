@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>El Tukín Perfecto — Tienda</title>
+  <meta name="description" content="El Tukín Perfecto - Ropa y Electrodomésticos" />
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f1720;
+      --muted:#6b7280;
+      --accent:#0ea5a4;
+      --card:#f8fafc;
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #eef2f7;position:sticky;top:0;background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));backdrop-filter: blur(4px);z-index:30}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .logo{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,#e6fffa,#cffafe);box-shadow:0 6px 18px rgba(14,165,164,0.12);font-weight:700}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}
+    nav a:hover{color:var(--text);background:#f1f5f9}
+    main{padding:20px;max-width:1100px;margin:20px auto}
+    .hero{display:flex;gap:20px;align-items:center;justify-content:space-between}
+    .hero-left{flex:1}
+    .hero h1{margin:0;font-size:26px}
+    .hero p{color:var(--muted);margin-top:8px}
+    .banner{width:320px;height:180px;border-radius:12px;background:linear-gradient(180deg,#f8fafc,#ffffff);display:flex;align-items:center;justify-content:center;border:1px solid #eef2f7;box-shadow:0 8px 30px rgba(15,23,32,0.04)}
+    section{margin-top:28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);border-radius:12px;padding:12px;border:1px solid #eef2f7;box-shadow:0 6px 18px rgba(15,23,32,0.03)}
+    .product-img{height:140px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .product-img img{max-width:100%;max-height:100%;object-fit:contain}
+    .product-title{font-weight:600;margin:8px 0}
+    .price{color:var(--accent);font-weight:700}
+    .muted{color:var(--muted);font-size:14px}
+    footer{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:10px;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(14,165,164,0.12)}
+    label{display:block;font-size:13px;color:var(--muted);margin:6px 0}
+    input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e6edf3;background:white;font-size:14px}
+    .admin{margin-top:18px;background:linear-gradient(180deg,#ffffff,#fbfdfe);padding:12px;border-radius:10px;border:1px solid #eef6f6}
+    .subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .badge{padding:6px 10px;background:#f1f5f9;border-radius:999px;font-size:13px;color:var(--muted);cursor:pointer}
+    .badge.active{background:var(--accent);color:white}
+    @media(min-width:900px){
+      .hero{gap:40px}
+      .hero h1{font-size:32px}
+    }
+    /* small helper */
+    .small{font-size:13px;color:var(--muted)}
+    .hidden{display:none}
+    .contact-card{display:flex;flex-direction:column;gap:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" onclick="showSection('home')">
+      <div class="logo" aria-hidden>
+        <!-- Inline SVG logo -->
+        <svg width="40" height="40" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="El Tukín Perfecto">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#34d399"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="10" width="100" height="100" rx="18" fill="url(#g1)"/>
+          <text x="60" y="72" text-anchor="middle" font-family="Inter, system-ui" font-weight="700" font-size="46" fill="#0f1720" fill-opacity="0.95">T</text>
+        </svg>
+      </div>
+      <div>
+        <div style="font-weight:700">El Tukín Perfecto</div>
+        <div class="small">Ropa • Electrodomésticos</div>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#ropa" onclick="showSection('ropa')">Ropa</a>
+      <a href="#electro" onclick="showSection('electro')">Electrodomésticos</a>
+      <a href="#nuevos" onclick="showSection('nuevos')">Nuevos</a>
+      <a href="#buscar" onclick="showSection('buscar')">Buscar</a>
+      <a class="btn ghost" onclick="toggleAdmin()">Admin</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home">
+      <div class="hero">
+        <div class="hero-left">
+          <h1>El Tukín Perfecto — tu tienda confiable</h1>
+          <p class="muted">Ropa y electrodomésticos. Diseño minimalista, rápido y fácil de usar. Agrega productos desde el panel de administración. Funciona offline en el navegador.</p>
+          <div style="margin-top:12px" class="controls">
+            <button class="btn" onclick="showSection('nuevos')">Ver nuevos</button>
+            <button class="btn ghost" onclick="showSection('buscar')">Solicitar búsqueda</button>
+          </div>
+        </div>
+        <div class="banner">
+          <div style="text-align:center">
+            <div style="font-weight:700">El Tukín</div>
+            <div class="small">Calidad y confianza</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROPA -->
+    <section id="ropa" class="hidden">
+      <h2>Ropa</h2>
+      <p class="muted">Explora nuestras categorías de ropa.</p>
+
+      <div class="subnav" id="ropa-cats">
+        <!-- subcategories inserted by JS -->
+      </div>
+
+      <div id="productos-ropa" class="grid" style="margin-top:12px">
+        <!-- products -->
+      </div>
+
+      <!-- Admin: add product -->
+      <div id="admin-panel" class="admin hidden">
+        <h3>Panel rápido: agregar producto</h3>
+        <div style="display:grid;grid-template-columns:1fr;gap:8px">
+          <label>Nombre</label>
+          <input id="p-name" placeholder="Ej: Pulóver lana" />
+          <label>Precio (CUC/moneda)</label>
+          <input id="p-price" placeholder="Ej: 35.00" />
+          <label>Imágenes (múltiples)</label>
+          <input type="file" id="p-img" accept="image/*" multiple />
+          <label>Categoría</label>
+          <select id="p-cat">
+            <option value="ropa">Ropa</option>
+            <option value="electro">Electrodomésticos</option>
+          </select>
+          <label>Subcategoría</label>
+          <select id="p-sub"></select
+          <label>Descripción</label>
+          <textarea id="p-desc" rows="3" placeholder="Descripción corta"></textarea>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="addProduct()">Agregar producto</button>
+            <button class="btn ghost" onclick="saveSampleProducts()">Agregar productos de ejemplo</button>
+            <button class="btn ghost" onclick="clearProducts()">Borrar todos (solo pruebas)</button>
+          </div>
+          <div class="small">Los productos se guardan en tu navegador (localStorage). Para moverlos a otro equipo, usa la opción Exportar/Importar.</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn ghost" onclick="exportProducts()">Exportar</button>
+            <button class="btn ghost" onclick="importProducts()">Importar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELECTRODOMÉSTICOS -->
+    <section id="electro" class="hidden">
+      <h2>Electrodomésticos</h2>
+      <p class="muted">Encuentra licuadoras, bocinas, lámparas y más.</p>
+      <div id="productos-electro" class="grid" style="margin-top:12px"></div>
+    </section>
+
+    <!-- NUEVOS -->
+    <section id="nuevos" class="hidden">
+      <h2>Nuevos productos</h2>
+      <p class="muted">Últimas incorporaciones.</p>
+      <div id="productos-nuevos" class="grid" style="margin-top:12px"></div>
+    </section>
+
+    <!-- BUSCAR -->
+    <section id="buscar" class="hidden">
+      <h2>Solicitud de búsqueda personalizada</h2>
+      <p class="muted">Déjanos los detalles del artículo que buscas y te contactaremos.</p>
+
+      <div class="card contact-card" style="max-width:640px">
+        <label>Tu nombre</label>
+        <input id="b-name" placeholder="Ej: María Pérez" />
+        <label>Tu contacto (WhatsApp/Correo)</label>
+        <input id="b-contact" placeholder="Ej: +53 5..." />
+        <label>Qué buscas</label>
+        <textarea id="b-msg" rows="4" placeholder="Describe el artículo, marca, modelo, rango de precio..."></textarea>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn" onclick="submitSearch()">Enviar solicitud</button>
+          <div id="search-status" class="small"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-section" class="hidden">
+      <h2>Administración</h2>
+      <p class="muted">Panel de administración local (no requiere servidor). Use el formulario en la sección Ropa para agregar productos.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    © El Tukín Perfecto — Diseñado para funcionar en Cuba • Guarda esta página en tu teléfono para acceso rápido.
+  </footer>
+
+  <script>
+    // Basic app: products stored in localStorage under key 'etp_products'
+    const KEY = 'etp_products_v1';
+    const CONTACTS = 'etp_searches_v1';
+
+    // Default subcategories for ropa
+    const ropaSubs = ['Pulóveres','Pantalones/Shorts','Zapatos','Vestidos','Accesorios'];
+
+    function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8) }
+
+    function loadProducts(){
+      const raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : [];
+    }
+    function saveProducts(arr){
+      localStorage.setItem(KEY, JSON.stringify(arr));
+      renderAll();
+    }
+
+    function addProduct(){
+      const name = document.getElementById('p-name').value.trim();
+      if(!name){ alert('Ingresa nombre'); return; }
+      const price = document.getElementById('p-price').value.trim() || '0';
+      const img = document.getElementById('p-img').value.trim();
+      const cat = document.getElementById('p-cat').value;
+      const sub = document.getElementById('p-sub').value.trim() || (cat==='ropa' ? 'Pulóveres' : 'General');
+      const desc = document.getElementById('p-desc').value.trim();
+      const product = {id: uid(), name, price, img, cat, sub, desc, created: new Date().toISOString()};
+      const arr = loadProducts();
+      arr.unshift(product);
+      saveProducts(arr);
+      // clear inputs
+      document.getElementById('p-name').value=''; document.getElementById('p-price').value=''; document.getElementById('p-img').value=''; document.getElementById('p-desc').value='';
+      alert('Producto agregado');
+    }
+
+    function renderProductCard(p){
+      const div = document.createElement('div'); div.className='card';
+      const imgWrap = document.createElement('div'); imgWrap.className='product-img';
+      const img = document.createElement('img');
+      if(p.img) img.src = p.img;
+      else {
+        // placeholder SVG
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240"><rect width="100%" height="100%" fill="#f8fafc"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-size="20">${p.name}</text></svg>`);
+      }
+      img.alt = p.name;
+      imgWrap.appendChild(img);
+      div.appendChild(imgWrap);
+      const title = document.createElement('div'); title.className='product-title'; title.textContent = p.name;
+      div.appendChild(title);
+      if(p.desc){ const d = document.createElement('div'); d.className='small muted'; d.textContent = p.desc; div.appendChild(d); }
+      const price = document.createElement('div'); price.className='price'; price.textContent = p.price ? p.price + ' ' : 'Consultar';
+      div.appendChild(price);
+      const meta = document.createElement('div'); meta.className='muted small'; meta.textContent = p.cat + ' · ' + p.sub;
+      div.appendChild(meta);
+      return div;
+    }
+
+    function renderCategory(cat, containerId, filterSub=null){
+      const container = document.getElementById(containerId);
+      container.innerHTML='';
+      const arr = loadProducts().filter(p => p.cat===cat && (!filterSub || p.sub===filterSub));
+      if(arr.length===0){
+        container.innerHTML = `<div class="card"><div class="small muted">No hay productos en esta categoría.</div></div>`;
+        return;
+      }
+      arr.forEach(p => {
+        container.appendChild(renderProductCard(p));
+      });
+    }
+
+    function renderRopaSubs(){
+      const wrap = document.getElementById('ropa-cats');
+      wrap.innerHTML='';
+      ropaSubs.forEach(s=>{
+        const b = document.createElement('div'); b.className='badge'; b.textContent=s;
+        b.onclick = ()=> {
+          // highlight
+          document.querySelectorAll('#ropa-cats .badge').forEach(x=>x.classList.remove('active'));
+          b.classList.add('active');
+          renderCategory('ropa','productos-ropa',s);
+        }
+        wrap.appendChild(b);
+      });
+      // add "All" tag
+      const all = document.createElement('div'); all.className='badge active'; all.textContent='Todos';
+      all.onclick = ()=>{
+        document.querySelectorAll('#ropa-cats .badge').forEach(x=>x.classList.remove('active'));
+        all.classList.add('active');
+        renderCategory('ropa','productos-ropa',null);
+      }
+      wrap.insertBefore(all, wrap.firstChild);
+    }
+
+    function renderAll(){
+      renderRopaSubs();
+      renderCategory('ropa','productos-ropa');
+      renderCategory('electro','productos-electro');
+      // nuevos = products created in last ~30 days OR top 8 recent
+      const arr = loadProducts().slice(0,8);
+      const newWrap = document.getElementById('productos-nuevos');
+      newWrap.innerHTML=''; if(arr.length===0){ newWrap.innerHTML='<div class="card"><div class="small muted">No hay nuevos productos.</div></div>'; }
+      arr.forEach(p=> newWrap.appendChild(renderProductCard(p)));
+    }
+
+    // Section navigation
+    function showSection(id){
+      document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+      const el = document.getElementById(id);
+      if(el) el.classList.remove('hidden');
+      window.scrollTo(0,0);
+    }
+
+    // Admin toggle with a simple prompt password
+    function toggleAdmin(){
+      const pass = prompt('Contraseña admin (si no tienes, deja vacío y presiona OK para ver el panel rápido)');
+      const panel = document.getElementById('admin-panel');
+      if(pass === null){ return; }
+      // For simplicity: any input shows panel; more secure setups require a real auth
+      panel.classList.toggle('hidden');
+      showSection('ropa');
+      window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+    }
+
+    // sample data
+    function saveSampleProducts(){
+      if(!confirm('Agregar productos de ejemplo?')) return;
+      const sample = [
+        {id:uid(),name:'Pulóver lana azul',price:'30',img:'',cat:'ropa',sub:'Pulóveres',desc:'Cómodo y abrigado',created:new Date().toISOString()},
+        {id:uid(),name:'Shorts deportivos',price:'18',img:'',cat:'ropa',sub:'Pantalones/Shorts',desc:'Ideal para verano',created:new Date().toISOString()},
+        {id:uid(),name:'Zapatos urbanos',price:'45',img:'',cat:'ropa',sub:'Zapatos',desc:'Casuales, suela resistente',created:new Date().toISOString()},
+        {id:uid(),name:'Licuadora 500W',price:'55',img:'',cat:'electro',sub:'Licuadoras',desc:'Potente y durable',created:new Date().toISOString()},
+        {id:uid(),name:'Bocina Bluetooth',price:'40',img:'',cat:'electro',sub:'Bocinas',desc:'Bluetooth 5.0, buena batería',created:new Date().toISOString()}
+      ];
+      saveProducts(sample);
+    }
+    function clearProducts(){
+      if(confirm('Borrar todos los productos?')){ localStorage.removeItem(KEY); renderAll(); }
+    }
+
+    // Export / Import JSON
+    function exportProducts(){
+      const data = localStorage.getItem(KEY) || '[]';
+      const blob = new Blob([data], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='el_tukin_products.json'; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+    function importProducts(){
+      const input = document.createElement('input'); input.type='file'; input.accept='application/json';
+      input.onchange = e => {
+        const f = e.target.files[0];
+        if(!f) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try{
+            const parsed = JSON.parse(ev.target.result);
+            if(Array.isArray(parsed)){
+              localStorage.setItem(KEY, JSON.stringify(parsed));
+              renderAll();
+              alert('Importado con éxito');
+            } else alert('Archivo inválido');
+          }catch(err){ alert('Error al leer archivo'); }
+        }
+        reader.readAsText(f);
+      }
+      input.click();
+    }
+
+    // Contact / search submission
+    function submitSearch(){
+      const name = document.getElementById('b-name').value.trim();
+      const contact = document.getElementById('b-contact').value.trim();
+      const msg = document.getElementById('b-msg').value.trim();
+      if(!msg || !contact){ alert('Por favor ingresa tu contacto y el artículo que buscas.'); return; }
+      const arr = JSON.parse(localStorage.getItem(CONTACTS) || '[]');
+      arr.unshift({id:uid(),name,contact,msg,created:new Date().toISOString()});
+      localStorage.setItem(CONTACTS, JSON.stringify(arr));
+      document.getElementById('search-status').textContent = 'Solicitud enviada. Te contactaremos pronto.';
+      // optional: open mailto to let user send
+      const mailto = `mailto:tu-correo@ejemplo.com?subject=Solicitud%20de%20búsqueda%20(${encodeURIComponent(name||'Cliente')})&body=${encodeURIComponent('Contacto: '+contact+'%0D%0A%0D%0ASolicitud:%0D%0A'+msg)}`;
+      // window.location.href = mailto; // Uncomment to open mail client
+      // clear form
+      document.getElementById('b-name').value=''; document.getElementById('b-contact').value=''; document.getElementById('b-msg').value='';
+    }
+
+    // small initialization
+    document.addEventListener('DOMContentLoaded', ()=>{
+      renderAll();
+      showSection('home');
+    });
+
+    // expose for debug
+    window._ETP = {loadProducts,saveProducts,addProduct,renderAll};
+  </script>
+</body>
+</html>
